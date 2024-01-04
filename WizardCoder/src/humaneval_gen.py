@@ -50,7 +50,7 @@ def get_model(
         model = AutoModelForCausalLM.from_pretrained(
             base_model,
             device_map={"": device},
-            torch_dtype=torch.float16,
+            torch_dtype=torch.bfloat16,
         )
     model.config.pad_token_id = tokenizer.pad_token_id
 
